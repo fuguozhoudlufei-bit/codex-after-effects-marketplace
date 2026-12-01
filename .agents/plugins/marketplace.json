@@ -1,0 +1,20 @@
+{
+  "name": "motion-tools",
+  "interface": {
+    "displayName": "Motion Tools"
+  },
+  "plugins": [
+    {
+      "name": "after-effects-pro",
+      "source": {
+        "source": "local",
+        "path": "./plugins/after-effects-pro"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

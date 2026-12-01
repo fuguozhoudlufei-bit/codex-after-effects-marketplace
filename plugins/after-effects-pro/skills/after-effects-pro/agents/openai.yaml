@@ -1,0 +1,6 @@
+interface:
+  display_name: "After Effects 专业创作"
+  short_description: "在本机 AE 制作可编辑动效，检查真实渲染的连续帧并按画面迭代"
+  default_prompt: "用 $after-effects-pro 做一个可编辑的品牌片头，交付 AEP 和实渲视频。"
+policy:
+  allow_implicit_invocation: true

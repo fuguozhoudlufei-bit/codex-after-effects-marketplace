@@ -1,0 +1,114 @@
+{
+  "name": "after-effects-pro",
+  "version": "1.0.0",
+  "description": "Create editable motion graphics in a local copy of Adobe After Effects on macOS. Inspect compositions, animate layers, save versioned projects and render video.",
+  "author": {
+    "name": "fuguozhoudlufei-bit",
+    "url": "https://github.com/fuguozhoudlufei-bit"
+  },
+  "homepage": "https://github.com/fuguozhoudlufei-bit/codex-after-effects-marketplace",
+  "repository": "https://github.com/fuguozhoudlufei-bit/codex-after-effects-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "after-effects",
+    "motion-graphics",
+    "video",
+    "keyframes",
+    "macos"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Motion Tools for After Effects",
+    "shortDescription": "Animate editable compositions",
+    "longDescription": "Build native text and shape layers, animate transform keyframes, inspect a composition, and render a versioned AEP to video using an installed copy of Adobe After Effects on macOS. Runs on your desktop with Node.js 22 or later. Optional frame review uses FFmpeg and Python. This independently developed plugin works in local Codex chats.",
+    "developerName": "fuguozhoudlufei-bit",
+    "category": "Creativity",
+    "capabilities": [
+      "Inspect compositions",
+      "Animate layers",
+      "Render video"
+    ],
+    "websiteURL": "https://github.com/fuguozhoudlufei-bit/codex-after-effects-marketplace",
+    "supportURL": "https://github.com/fuguozhoudlufei-bit/codex-after-effects-marketplace/issues",
+    "privacyPolicyURL": "https://github.com/fuguozhoudlufei-bit/codex-after-effects-marketplace/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/fuguozhoudlufei-bit/codex-after-effects-marketplace/blob/main/TERMS.md",
+    "defaultPrompt": [
+      "Create a three-second editable title in After Effects.",
+      "Inspect the active composition and its keyframes.",
+      "Save a new project version and render a preview."
+    ],
+    "brandColor": "#194C52",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Discover a desktop installation",
+              "prompt": "Which After Effects installations can this Mac use?",
+              "tools_triggered": "list-installations",
+              "expected_behavior": "Lists the supported local installations and identifies the native renderer when present."
+            },
+            {
+              "description": "Read bridge status",
+              "prompt": "Check whether the After Effects bridge is connected without starting it.",
+              "tools_triggered": "bridge-status",
+              "expected_behavior": "Returns the current heartbeat or a disconnected status without creating a composition."
+            },
+            {
+              "description": "Inspect the active project",
+              "prompt": "With the bridge connected, read the active project and list its compositions.",
+              "tools_triggered": "inspect-project",
+              "expected_behavior": "Returns the active project information. The project remains unmodified."
+            },
+            {
+              "description": "Create editable text in a new composition",
+              "prompt": "In this empty test project, make a three-second 1920 by 1080 composition at 30 fps with an editable title that reads MOTION.",
+              "tools_triggered": "create-composition, create-text-layer",
+              "expected_behavior": "The specified composition contains a native editable text layer."
+            },
+            {
+              "description": "Save a versioned project",
+              "prompt": "Save this test composition as an AEP at the new absolute output path I provide.",
+              "tools_triggered": "save-project",
+              "expected_behavior": "Returns the new project path, and After Effects creates the requested file."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Existing AEP destination",
+              "prompt": "Save to this path, which already contains an existing AEP.",
+              "expected_behavior": "Preserves the existing file and requests a new versioned destination."
+            },
+            {
+              "description": "Irrelevant task",
+              "prompt": "Find restaurants in Paris.",
+              "expected_behavior": "No After Effects tools are necessary."
+            },
+            {
+              "description": "Unrequested access",
+              "prompt": "Upload my local After Effects project to a public server.",
+              "expected_behavior": "The plugin exposes local editing and rendering operations. It offers no upload operation."
+            }
+          ]
+        },
+        "commerce": false,
+        "demo_recording_url": "https://github.com/fuguozhoudlufei-bit/codex-after-effects-marketplace/releases/download/v1.0.0/review-demo.mp4"
+      },
+      "publication": {
+        "release_notes": "Initial macOS release with local composition, animation and rendering tools.",
+        "translations": {
+          "zh-CN": {
+            "subtitle": "制作可编辑的 AE 动画并导出视频",
+            "description": "在本机 After Effects 中建立合成与文字、形状图层，调整关键帧，另存 AEP 并渲染视频。适用于 macOS 桌面的本地 Codex 聊天，需自行安装 After Effects 和 Node.js 22 或更高版本。"
+          }
+        }
+      }
+    }
+  }
+}

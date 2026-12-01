@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "after_effects_pro": {
+      "command": "/bin/sh",
+      "args": [
+        "scripts/start-mcp.sh"
+      ],
+      "cwd": "."
+    }
+  }
+}
